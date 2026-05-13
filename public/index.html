@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+  <title>Cookly</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-container": "#521800",
+            "primary-fixed-dim": "#ffb59a",
+            "outline-variant": "#e4beb1",
+            "on-secondary-fixed": "#1c1b1b",
+            "on-surface-variant": "#5b4137",
+            "tertiary": "#006c4d",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#26a57b",
+            "surface-bright": "#f9f9f9",
+            "surface-variant": "#e2e2e2",
+            "secondary-container": "#e5e2e1",
+            "tertiary-fixed-dim": "#67dbad",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#eeeeee",
+            "on-primary-fixed-variant": "#802a00",
+            "primary-fixed": "#ffdbce",
+            "on-secondary-fixed-variant": "#474646",
+            "secondary": "#5f5e5e",
+            "on-primary": "#ffffff",
+            "background": "#f9f9f9",
+            "surface-tint": "#a73a00",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#e2e2e2",
+            "secondary-fixed-dim": "#c8c6c5",
+            "on-tertiary-fixed-variant": "#005139",
+            "surface-dim": "#dadada",
+            "primary": "#a73a00",
+            "tertiary-fixed": "#84f8c8",
+            "inverse-on-surface": "#f1f1f1",
+            "surface": "#f9f9f9",
+            "on-secondary-container": "#656464",
+            "outline": "#8f7065",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#003222",
+            "surface-container-low": "#f3f3f3",
+            "inverse-surface": "#2f3131",
+            "on-tertiary-fixed": "#002115",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#ffb59a",
+            "on-background": "#1a1c1c",
+            "surface-container-high": "#e8e8e8",
+            "on-surface": "#1a1c1c",
+            "on-primary-fixed": "#370e00",
+            "secondary-fixed": "#e5e2e1",
+            "primary-container": "#ff5c00"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Outfit", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", sans-serif;
+    }
+
+    .glass-nav {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 32px 0 rgba(167, 58, 0, 0.05);
+    }
+
+    .tag {
+      background: #ffdbce;
+      color: #802a00;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .chip {
+      background: #e5e2e1;
+      color: #656464;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .check-item,
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 1px solid #e4beb1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .check-item:hover,
+    .step-item:hover {
+      background: #eeeeee;
+    }
+
+    .check-item.done,
+    .step-item.done {
+      background: rgba(132, 248, 200, 0.22);
+      border-color: #006c4d;
+      opacity: 0.75;
+    }
+
+    .check-item input[type="checkbox"],
+    .step-item input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 0.35rem;
+      border-color: #8f7065;
+      color: #a73a00;
+      margin-top: 0.2rem;
+    }
+
+    .main-text {
+      font-weight: 900;
+      color: #1a1c1c;
+    }
+
+    .sub-text {
+      font-size: 0.875rem;
+      color: #5b4137;
+      line-height: 1.55;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(228, 190, 177, 0.45);
+    }
+
+    .price-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      padding: 0.38rem 0.65rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid rgba(228, 190, 177, 0.8);
+      color: #a73a00;
+      font-size: 0.75rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .confidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 900;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .confidence-high {
+      background: #84f8c8;
+      color: #002115;
+    }
+
+    .confidence-mid {
+      background: #ffdbce;
+      color: #370e00;
+    }
+
+    .confidence-low {
+      background: #ffdad6;
+      color: #93000a;
+    }
+
+    .editable-field {
+      border-radius: 10px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+      padding: 0.1rem 0.15rem;
+      margin: -0.1rem -0.15rem;
+    }
+
+    .editable-field:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .editable-field:focus {
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(167, 58, 0, 0.15);
+    }
+
+    .edit-hint {
+      margin-top: 0.2rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: rgba(91, 65, 55, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cooking-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(26, 28, 28, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .cooking-card {
+      width: min(760px, 100%);
+      max-height: min(760px, 92vh);
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 2rem;
+      padding: clamp(1.5rem, 4vw, 2.4rem);
+      box-shadow: 0 30px 120px rgba(0, 0, 0, 0.28);
+    }
+
+    .cooking-progress-dot {
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 9999px;
+      background: #e5e2e1;
+      border: 1px solid rgba(143, 112, 101, 0.28);
+    }
+
+    .cooking-progress-dot.active {
+      background: #a73a00;
+      transform: scale(1.2);
+    }
+
+    .cooking-progress-dot.done {
+      background: #006c4d;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes mesh-bg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .mesh-gradient {
+      background: linear-gradient(-45deg, rgba(255, 92, 0, 0.03), rgba(0, 108, 77, 0.03), rgba(255, 255, 255, 0.5));
+      background-size: 400% 400%;
+      animation: mesh-bg 15s ease infinite;
+    }
+
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    #analyzeBtn:hover {
+      box-shadow: 0 0 20px rgba(167, 58, 0, 0.3);
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .nav-scrolled {
+      box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface antialiased">
+  <!-- TopNavBar -->
+  <nav id="topNav" class="fixed top-0 w-full z-50 bg-surface/80 glass-nav border-b border-outline-variant/30">
+    <div class="flex justify-between items-center h-16 px-5 max-w-6xl mx-auto">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-primary text-on-primary flex items-center justify-center font-black">C</span>
+        <div>
+          <span class="block text-xl font-black tracking-tight text-primary font-display leading-none">Cookly</span>
+          <span class="hidden sm:block text-[11px] font-bold text-on-surface-variant/60">IA Extracteur de recette</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a class="hidden sm:flex items-center gap-2 bg-black text-white px-3 py-1.5 rounded-full text-xs font-bold hover:opacity-90 transition-all shadow-sm" href="https://github.com/maxencelobry" target="_blank" rel="noreferrer">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+
+        <a class="flex items-center gap-2 bg-[#0077b5] text-white px-3 py-1.5 rounded-full text-xs font-bold hover:opacity-90 transition-all shadow-sm" href="https://www.linkedin.com/in/maxencelobry" target="_blank" rel="noreferrer">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+    <!-- Hero Section -->
+    <section class="relative flex flex-col items-center justify-center px-5 text-center bg-surface-container-low border-b border-outline-variant/20 mesh-gradient py-8 md:py-10">
+      <div class="max-w-xl w-full space-y-4">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-xs font-black uppercase tracking-wider">
+            AI Portfolio Project
+          </span>
+
+          <h1 class="text-4xl font-black text-primary tracking-tight leading-tight md:text-5xl">
+            Une vidéo. Une <span class="italic text-tertiary">recette précise</span>.
+          </h1>
+
+          <p class="text-on-surface-variant text-sm md:text-base">
+            Colle un lien Tiktok, Instagram, Youtube, Facebook et laisse l'IA concocter la recette parfaite.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col w-full bg-white rounded-2xl shadow-xl shadow-primary/5 border border-outline-variant/30 gap-2 p-1.5">
+            <div class="flex items-center px-4 gap-2 py-3">
+              <span class="material-symbols-outlined text-primary text-xl">link</span>
+              <input class="w-full border-none focus:ring-0 text-sm font-semibold text-on-surface placeholder-on-surface-variant/40 bg-transparent" id="urlInput" placeholder="Lien YouTube, TikTok, Instagram..." type="text" />
+            </div>
+
+            <button class="bg-primary text-on-primary px-6 py-4 rounded-xl font-black text-sm hover:bg-on-primary-fixed-variant transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed duration-300" id="analyzeBtn" type="button">
+              <span id="buttonText">Analyser la vidéo</span>
+              <div class="hidden animate-spin h-4 w-4 border-2 border-on-primary border-t-transparent rounded-full" id="buttonLoader"></div>
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            </button>
+          </div>
+
+          <p class="text-xs font-bold text-on-surface-variant/70 min-h-4" id="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Content Area -->
+    <div class="max-w-6xl mx-auto px-5 py-6">
+      <!-- Empty State Container -->
+      <div class="space-y-8" id="emptyState">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Main Empty State Card -->
+          <div class="flex flex-col items-center justify-center text-center glass-card rounded-3xl p-8 space-y-6 h-full border-primary/10">
+            <div class="relative">
+              <div class="absolute -inset-4 bg-primary/10 rounded-full blur-2xl animate-pulse"></div>
+              <div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center text-primary animate-float relative">
+                <span class="material-symbols-outlined text-5xl">restaurant_menu</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-black text-on-surface tracking-tight">Prêt à cuisiner ?</h2>
+              <p class="text-on-surface-variant/80 text-sm leading-relaxed">
+                Colle l'URL d'une vidéo de cuisine pour extraire les ingrédients, étapes et prix en quelques secondes.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2">
+              <span class="chip bg-primary/5 text-primary border border-primary/10">YouTube</span>
+              <span class="chip bg-primary/5 text-primary border border-primary/10">TikTok</span>
+              <span class="chip bg-primary/5 text-primary border border-primary/10">Instagram</span>
+            </div>
+          </div>
+
+          <!-- About Section Card -->
+          <div class="glass-card rounded-3xl p-8 border-primary/10 flex flex-col h-full">
+            <div class="flex flex-col gap-6">
+              <div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-tertiary">rocket_launch</span>
+              </div>
+
+              <div class="space-y-4">
+                <h3 class="text-xl font-black text-primary">Le projet &amp; ma démarche</h3>
+
+                <div class="space-y-3">
+                  <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Cookly est une démonstration concrète de ma capacité à fusionner <span class="font-bold text-on-surface">l'Intelligence Artificielle</span> avec un développement moderne et performant.
+                  </p>
+
+                  <p class="text-sm text-on-surface-variant leading-relaxed">
+                    En tant que développeur <span class="font-bold text-on-surface">autodidacte</span>, je transforme des concepts complexes en outils accessibles, prouvant ma rigueur technique et ma créativité.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <a class="flex items-center gap-2 text-xs font-black text-primary hover:underline" href="https://github.com/maxencelobry" target="_blank" rel="noreferrer">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    Voir le code sur GitHub
+                  </a>
+
+                  <a class="flex items-center gap-2 text-xs font-black text-primary hover:underline" href="https://www.linkedin.com/in/maxencelobry" target="_blank" rel="noreferrer">
+                    Voir LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /emptyState -->
+
+      <!-- Recipe Card -->
+      <div class="hidden space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 transition-all" id="recipeCard">
+        <!-- Recipe Header FIXED -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <!-- Image à gauche sur ordinateur, au-dessus sur mobile -->
+          <div class="space-y-2 md:sticky md:top-24">
+            <div class="aspect-[16/9] md:aspect-square rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 group bg-surface-container border border-outline-variant/30">
+              <img
+                alt="Image de la recette"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                id="recipeImage"
+                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80"
+              />
+            </div>
+
+            <p id="imageSourceText" class="text-[11px] text-on-surface-variant/60 font-bold px-1">
+              Illustration par défaut
+            </p>
+          </div>
+
+          <!-- Infos recette à droite -->
+          <div class="space-y-6 min-w-0">
+            <div class="flex flex-wrap gap-2" id="recipeTags"></div>
+
+            <div class="space-y-4">
+              <h2 class="text-4xl md:text-5xl font-black text-primary leading-tight outline-none" id="recipeTitle">
+                Recette détectée
+              </h2>
+
+              <p class="text-on-surface-variant text-lg leading-relaxed outline-none" id="recipeDescription">
+                Description de la recette.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-sm font-bold text-secondary">
+              <span class="flex items-center gap-1.5 bg-white px-3 py-2 rounded-full border border-outline-variant/40">
+                <span class="material-symbols-outlined text-lg">schedule</span>
+                <span id="totalTime">—</span>
+              </span>
+
+              <span class="flex items-center gap-1.5 bg-white px-3 py-2 rounded-full border border-outline-variant/40">
+                <span class="material-symbols-outlined text-lg">bar_chart</span>
+                <span id="difficulty">—</span>
+              </span>
+
+              <span id="confidence" class="confidence-badge confidence-mid">
+                <span class="material-symbols-outlined text-lg">verified</span>
+                <span id="confidenceText">Score IA</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="cookingModeBtn" type="button" class="bg-tertiary text-on-tertiary px-4 py-3 rounded-xl font-black text-sm flex items-center gap-2 hover:brightness-110 transition-all active:scale-[0.98]">
+                <span class="material-symbols-outlined text-sm">cooking</span>
+                Mode cuisine
+              </button>
+
+              <button id="resetChecksBtn" type="button" class="bg-surface-container text-on-surface px-4 py-3 rounded-xl font-black text-sm flex items-center gap-2 hover:bg-primary-fixed transition-all active:scale-[0.98]">
+                <span class="material-symbols-outlined text-sm">restart_alt</span>
+                Réinitialiser
+              </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+              <div class="bg-surface-container rounded-full h-3 w-full overflow-hidden border border-outline-variant/30">
+                <div class="bg-tertiary h-full transition-all duration-500" id="progressFill" style="width: 0%"></div>
+              </div>
+
+              <p class="text-xs font-black uppercase tracking-widest text-on-surface-variant/60 flex justify-between">
+                <span>Progression</span>
+                <span id="progressText">0%</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Servings & Scaling -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 p-6 bg-surface-container rounded-2xl border border-outline-variant/30">
+          <div class="text-center md:text-left">
+            <h3 class="font-black text-lg">Ajuster les portions</h3>
+            <p class="text-xs text-on-surface-variant" id="baseServingsText">Base : 4 personnes</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-white p-2 rounded-xl shadow-sm border border-outline-variant/50">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors text-primary font-black text-xl" id="decreaseServings" type="button">−</button>
+
+            <input class="w-14 text-center border-none focus:ring-0 font-black text-lg p-0" id="servingsInput" min="1" type="number" value="4" />
+
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors text-primary font-black text-xl" id="increaseServings" type="button">+</button>
+          </div>
+        </div>
+
+        <!-- Main Recipe Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+          <!-- Left: Ingredients & Tools -->
+          <div class="lg:col-span-1 space-y-10 lg:space-y-12">
+            <section class="space-y-6">
+              <div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary">shopping_basket</span>
+                  <h3 class="font-black text-sm text-primary uppercase tracking-widest">Ingrédients</h3>
+                </div>
+
+                <span class="text-xs font-black text-on-surface-variant/60" id="ingredientsCount">0 item</span>
+              </div>
+
+              <div class="flex flex-col gap-3" id="ingredientsList"></div>
+            </section>
+
+            <section class="space-y-4">
+              <div class="flex items-center gap-2 border-b border-outline-variant/50 pb-2">
+                <span class="material-symbols-outlined text-primary">handyman</span>
+                <h3 class="font-black text-sm text-primary uppercase tracking-widest">Ustensiles</h3>
+              </div>
+
+              <div class="flex flex-wrap gap-2" id="toolsList"></div>
+            </section>
+          </div>
+
+          <!-- Middle/Right: Steps & Tips -->
+          <div class="lg:col-span-2 space-y-10 lg:space-y-12">
+            <section class="space-y-6">
+              <div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary">restaurant</span>
+                  <h3 class="font-black text-sm text-primary uppercase tracking-widest">Préparation</h3>
+                </div>
+
+                <span class="text-xs font-black text-on-surface-variant/60" id="stepsCount">0 étape</span>
+              </div>
+
+              <div class="flex flex-col gap-4" id="stepsList"></div>
+            </section>
+
+            <!-- Bottom Grid: Budget, Tips, Notes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Budget & Price Breakdown -->
+              <div class="space-y-6">
+                <div class="p-8 bg-primary rounded-3xl text-on-primary shadow-xl shadow-primary/20">
+                  <div class="flex justify-between items-start gap-4 mb-6">
+                    <div class="space-y-1">
+                      <h3 class="text-xs font-black uppercase tracking-widest text-primary-container">Budget estimé</h3>
+                      <p class="text-4xl font-black" id="totalPrice">—</p>
+                    </div>
+
+                    <div class="text-right">
+                      <p class="text-xs opacity-70">Par personne</p>
+                      <p class="text-xl font-black" id="pricePerServing">—</p>
+                    </div>
+                  </div>
+
+                  <button id="shoppingListBtn" type="button" class="w-full py-4 bg-primary-container text-on-primary-container rounded-xl font-black text-sm flex items-center justify-center gap-2 hover:bg-white transition-all shadow-lg active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-sm">shopping_cart</span>
+                    Copier la liste de courses
+                  </button>
+                </div>
+
+                <div class="px-2" id="priceList"></div>
+              </div>
+
+              <!-- Tips, Allergens & Notes -->
+              <div class="space-y-8">
+                <div class="space-y-4">
+                  <div class="flex items-center gap-2 border-b border-outline-variant/50 pb-2">
+                    <span class="material-symbols-outlined text-tertiary">lightbulb</span>
+                    <h3 class="font-black text-sm text-tertiary uppercase tracking-widest">Conseils de chef</h3>
+                  </div>
+
+                  <ul class="space-y-3 text-sm text-on-surface-variant list-disc pl-5 marker:text-tertiary" id="tipsList"></ul>
+                </div>
+
+                <div class="space-y-4 hidden" id="allergensSection">
+                  <div class="flex items-center gap-2 border-b border-outline-variant/50 pb-2">
+                    <span class="material-symbols-outlined text-error">warning</span>
+                    <h3 class="font-black text-sm text-error uppercase tracking-widest">Allergènes possibles</h3>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2" id="allergensList"></div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="flex items-center gap-2 border-b border-outline-variant/50 pb-2">
+                    <span class="material-symbols-outlined text-secondary">sticky_note_2</span>
+                    <h3 class="font-black text-sm text-secondary uppercase tracking-widest">Notes IA</h3>
+                  </div>
+
+                  <ul class="space-y-3 text-sm text-on-surface-variant italic" id="notesList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /recipeCard -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant/20 w-full py-12 mt-12">
+    <div class="flex flex-col items-center px-5 max-w-6xl mx-auto gap-8">
+      <div class="flex flex-col items-center gap-1 text-center">
+        <span class="text-xl font-black text-primary font-display">Cookly AI</span>
+        <p class="text-sm text-on-surface-variant">
+          Conçu avec passion par
+          <a class="underline hover:text-primary font-black transition-colors" href="https://www.linkedin.com/in/maxencelobry" target="_blank" rel="noreferrer">Maxence Lobry</a>
+        </p>
+      </div>
+
+      <div class="flex gap-4">
+        <a class="flex items-center gap-2 bg-[#0077b5] text-white px-4 py-2 rounded-full text-sm font-black hover:brightness-110 transition-all shadow-md active:scale-95" href="https://www.linkedin.com/in/maxencelobry" target="_blank" rel="noreferrer">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+
+        <a class="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full text-sm font-black hover:brightness-110 transition-all shadow-md active:scale-95" href="https://github.com/maxencelobry" target="_blank" rel="noreferrer">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <p class="text-[10px] text-on-surface-variant/40 text-center uppercase tracking-widest">© 2026 Cookly AI</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

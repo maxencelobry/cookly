@@ -1,0 +1,17 @@
+{
+    "name": "cookly",
+    "version": "1.0.0",
+    "main": "src/server.js",
+    "dependencies": {
+        "@fal-ai/client": "^1.10.1",
+        "@google/genai": "^2.2.0",
+        "axios": "^1.16.1",
+        "btch-downloader": "^5.0.4",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "ffmpeg-static": "^5.3.0",
+        "mime-types": "^3.0.2",
+        "openai": "^6.37.0"
+    }
+}
